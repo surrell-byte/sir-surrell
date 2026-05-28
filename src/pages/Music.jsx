@@ -10,28 +10,26 @@ const TRACKS = [
   { id: 6, title: 'Golden Hour',   feat: 'ft. D. Reeves',  duration: '4:15', plays: '54K' },
 ]
 
+// Replace each url with your real profile links
 const PLATFORMS = [
-  { name: 'Spotify',       color: '#1DB954' },
-  { name: 'Apple Music',   color: '#fc3c44' },
-  { name: 'YouTube Music', color: '#FF0000' },
-  { name: 'Audiomack',     color: '#FFA500' },
-  { name: 'Boomplay',      color: '#ff6b35' },
+  { name: 'Spotify',       color: '#1DB954', url: 'https://open.spotify.com/artist/YOUR_ID' },
+  { name: 'Apple Music',   color: '#fc3c44', url: 'https://music.apple.com/YOUR_LINK' },
+  { name: 'YouTube Music', color: '#FF0000', url: 'https://youtube.com/YOUR_CHANNEL' },
+  { name: 'Audiomack',     color: '#FFA500', url: 'https://audiomack.com/YOUR_PROFILE' },
+  { name: 'Boomplay',      color: '#ff6b35', url: 'https://www.boomplay.com/YOUR_PROFILE' },
 ]
 
-function PlatformCard({ name, color }) {
+function PlatformCard({ name, color, url }) {
   const [hovered, setHovered] = useState(false)
 
-  function handleEnter() {
-    setHovered(true)
-  }
-
-  function handleLeave() {
-    setHovered(false)
-  }
+  function handleEnter() { setHovered(true) }
+  function handleLeave() { setHovered(false) }
 
   return (
     <a
-      href="#"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
       className="platform-card"
       style={{ borderColor: hovered ? color : 'rgba(255,184,0,0.2)' }}
       onMouseEnter={handleEnter}
@@ -53,7 +51,6 @@ export default function Music() {
   return (
     <main className="page music noise">
 
-      {/* Header */}
       <section className="music-hero">
         <div className="music-hero__inner">
           <p className="section-label fade-up fade-up-1">Discography</p>
@@ -63,10 +60,13 @@ export default function Music() {
         <div className="music-hero__bg-text" aria-hidden="true">MUSIC</div>
       </section>
 
-      {/* Featured Release */}
       <section className="featured-release">
         <div className="featured-release__art">
-          <span>Album Art</span>
+          <img
+            src="/src/assets/golden-hour-cover.jpg"
+            alt="Golden Hour EP"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
           <div className="featured-release__play">&#9654;</div>
         </div>
         <div className="featured-release__info">
@@ -78,12 +78,18 @@ export default function Music() {
             grooves that hit different at golden hour.
           </p>
           <div className="featured-release__ctas">
-            <a href="#" className="btn-primary">Stream Now</a>
+            <a
+              href="https://open.spotify.com/artist/YOUR_ID"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              Stream Now
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Tracklist */}
       <section className="tracklist">
         <div className="tracklist__header">
           <p className="section-label">Tracklist</p>
@@ -112,7 +118,6 @@ export default function Music() {
         </ul>
       </section>
 
-      {/* Streaming Platforms */}
       <section className="platforms">
         <p className="section-label">Listen On</p>
         <h2 className="section-title">All Platforms</h2>
@@ -124,6 +129,7 @@ export default function Music() {
                 key={platform.name}
                 name={platform.name}
                 color={platform.color}
+                url={platform.url}
               />
             )
           })}

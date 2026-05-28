@@ -4,21 +4,27 @@ import './Gallery.css'
 const FILTERS = ['All', 'Shows', 'Studio', 'BTS']
 
 const ITEMS = [
-  { id: 1, cat: 'Shows',  size: 'tall',  gradient: 'linear-gradient(135deg,#1a0e00,#3d2800)' },
-  { id: 2, cat: 'Studio', size: 'normal', gradient: 'linear-gradient(135deg,#0a0a0a,#1f1f00)' },
-  { id: 3, cat: 'BTS',    size: 'wide',  gradient: 'linear-gradient(135deg,#120000,#2e0a00)' },
-  { id: 4, cat: 'Shows',  size: 'normal', gradient: 'linear-gradient(135deg,#001020,#002a40)' },
-  { id: 5, cat: 'Studio', size: 'tall',  gradient: 'linear-gradient(135deg,#0f0f00,#2a2000)' },
-  { id: 6, cat: 'BTS',    size: 'normal', gradient: 'linear-gradient(135deg,#100010,#280028)' },
-  { id: 7, cat: 'Shows',  size: 'wide',  gradient: 'linear-gradient(135deg,#001010,#003030)' },
-  { id: 8, cat: 'Studio', size: 'normal', gradient: 'linear-gradient(135deg,#1a0500,#3d1500)' },
-  { id: 9, cat: 'BTS',    size: 'tall',  gradient: 'linear-gradient(135deg,#080808,#1a1a00)' },
+  { id: 1, cat: 'Shows',  size: 'tall',   src: '/src/assets/gallery/show1.jpg',   alt: 'Live show' },
+  { id: 2, cat: 'Studio', size: 'normal', src: '/src/assets/gallery/studio1.jpg', alt: 'In the studio' },
+  { id: 3, cat: 'BTS',    size: 'wide',   src: '/src/assets/gallery/bts1.jpg',    alt: 'Behind the scenes' },
+  { id: 4, cat: 'Shows',  size: 'normal', src: '/src/assets/gallery/show2.jpg',   alt: 'Live show' },
+  { id: 5, cat: 'Studio', size: 'tall',   src: '/src/assets/gallery/studio2.jpg', alt: 'In the studio' },
+  { id: 6, cat: 'BTS',    size: 'normal', src: '/src/assets/gallery/bts2.jpg',    alt: 'Behind the scenes' },
+  { id: 7, cat: 'Shows',  size: 'wide',   src: '/src/assets/gallery/show3.jpg',   alt: 'Live show' },
+  { id: 8, cat: 'Studio', size: 'normal', src: '/src/assets/gallery/studio3.jpg', alt: 'In the studio' },
+  { id: 9, cat: 'BTS',    size: 'tall',   src: '/src/assets/gallery/bts3.jpg',    alt: 'Behind the scenes' },
 ]
 
 export default function Gallery() {
   const [active, setActive] = useState('All')
+  const [lightbox, setLightbox] = useState(null)
 
-  const filtered = active === 'All' ? ITEMS : ITEMS.filter(i => i.cat === active)
+  const filtered = active === 'All'
+    ? ITEMS
+    : ITEMS.filter(function(i) { return i.cat === active })
+
+  function openLightbox(item) { setLightbox(item) }
+  function closeLightbox() { setLightbox(null) }
 
   return (
     <main className="page gallery noise">
@@ -32,34 +38,44 @@ export default function Gallery() {
         <div className="gallery-hero__bg-text" aria-hidden="true">GALLERY</div>
       </section>
 
-      {/* Filters */}
       <div className="gallery-filters">
-        {FILTERS.map(f => (
-          <button
-            key={f}
-            className={`gallery-filter-btn ${active === f ? 'active' : ''}`}
-            onClick={() => setActive(f)}
-          >
-            {f}
-          </button>
-        ))}
+        {FILTERS.map(function(f) {
+          return (
+            <button
+              key={f}
+              className={'gallery-filter-btn' + (active === f ? ' active' : '')}
+              onClick={function() { setActive(f) }}
+            >
+              {f}
+            </button>
+          )
+        })}
       </div>
 
-      {/* Grid */}
       <div className="gallery-grid">
-        {filtered.map(item => (
-          <div
-            key={item.id}
-            className={`gallery-item gallery-item--${item.size}`}
-            style={{ background: item.gradient }}
-          >
-            <div className="gallery-item__overlay">
-              <span className="gallery-item__cat">{item.cat}</span>
-              <span className="gallery-item__zoom">⤢</span>
+        {filtered.map(function(item) {
+          return (
+            <div
+              key={item.id}
+              className={'gallery-item gallery-item--' + item.size}
+              onClick={function() { openLightbox(item) }}
+            >
+              <img src={item.src} alt={item.alt} className="gallery-item__img" />
+              <div className="gallery-item__overlay">
+                <span className="gallery-item__cat">{item.cat}</span>
+                <span className="gallery-item__zoom">&#x2922;</span>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
+
+      {lightbox && (
+        <div className="lightbox" onClick={closeLightbox}>
+          <button className="lightbox__close" onClick={closeLightbox}>&#x2715;</button>
+          <img src={lightbox.src} alt={lightbox.alt} className="lightbox__img" />
+        </div>
+      )}
 
     </main>
   )

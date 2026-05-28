@@ -4,7 +4,6 @@ export default function About() {
   return (
     <main className="page about noise">
 
-      {/* ─── Header ─── */}
       <section className="about-hero">
         <div className="about-hero__inner">
           <p className="section-label fade-up fade-up-1">The Story</p>
@@ -14,17 +13,19 @@ export default function About() {
         <div className="about-hero__bg-text" aria-hidden="true">ABOUT</div>
       </section>
 
-      {/* ─── Bio Split ─── */}
       <section className="bio">
         <div className="bio__image-col">
-          <div className="bio__photo-placeholder">
-            <span>Photo</span>
-            <div className="bio__photo-corner" />
-          </div>
+          <img
+            src="/src/assets/about-photo.jpg"
+            alt="Sir Surrell"
+            className="bio__photo"
+          />
           <div className="bio__social">
-            {['Instagram', 'Twitter', 'Spotify', 'YouTube'].map(s => (
-              <a key={s} href="#" className="bio__social-link">{s}</a>
-            ))}
+            {['Instagram', 'Twitter', 'Spotify', 'YouTube'].map(function(s) {
+              return (
+                <a key={s} href="#" className="bio__social-link">{s}</a>
+              )
+            })}
           </div>
         </div>
 
@@ -52,12 +53,14 @@ export default function About() {
               { icon: '🎤', label: 'Performer' },
               { icon: '🎵', label: 'Songwriter' },
               { icon: '🔥', label: 'Trendsetter' },
-            ].map(({ icon, label }) => (
-              <div key={label} className="bio__highlight">
-                <span className="bio__highlight-icon">{icon}</span>
-                <span className="bio__highlight-label">{label}</span>
-              </div>
-            ))}
+            ].map(function({ icon, label }) {
+              return (
+                <div key={label} className="bio__highlight">
+                  <span className="bio__highlight-icon">{icon}</span>
+                  <span className="bio__highlight-label">{label}</span>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
